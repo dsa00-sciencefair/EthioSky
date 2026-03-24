@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="description" content="Interactive Ethiopian Stellarium - Explore the night sky with Ethiopian calendar integration">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ethio-Stellarium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            margin: 0; 
+            background: #050510; 
+            color: white; 
+            font-family: sans-serif; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+        }
+        #controls { 
+            padding: 20px; 
+            background: #111; 
+            width: 100%; 
+            display: flex; 
+            justify-content: space-around; 
+            flex-wrap: wrap; 
+            gap: 10px; 
+        }
+        canvas { 
+            background: black; 
+            border-radius: 50%; 
+            border: 2px solid #444; 
+            margin: 20px; 
+            cursor: crosshair; 
+            box-shadow: 0 0 50px rgba(0,0,100,0.5); 
+        }
+        .date-box { 
+            text-align: center; 
+        }
+        #ethiopian-date { 
+            color: #ffcc00; 
+            font-weight: bold; 
+            font-size: 1.2em; 
+        }
+        #time-slider { 
+            width: 300px; 
+        }
+        .stats { 
+            font-size: 0.8em; 
+            color: #888; 
+        }
+    </style>
+</head>
+<body>
+
+    <div id="controls">
+        <div class="date-box">
+            <div id="gregorian-date">Loading...</div>
+            <div id="ethiopian-date">የኢትዮጵያ ቀን</div>
+        </div>
+        
+        <div>
+            <input type="range" id="time-slider" min="0" max="100" value="50">
+            <div style="text-align: center;">Time Slider</div>
+        </div>
+
+        <button id="refresh-data" aria-label="Refresh sky data">🔄 Refresh</button>
+        <button id="clear-highlight" aria-label="Clear star highlight">✖ Clear</button>
+        <button id="now-button" aria-label="Set time to now">⏰ Now</button>
+
+        <div class="stats">
+            Objects: <span id="object-count">0</span> | 
+            Stars: <span id="star-count">0</span> | 
+            Planets: <span id="planet-count">0</span>
+        </div>
+    </div>
+
+    <canvas id="sky-canvas" width="600" height="600" aria-label="Interactive sky map - click to highlight stars and planets"></canvas>
+
+    <div id="highlighted-star" style="margin-bottom: 20px; min-height: 20px; color: #00ffcc;"></div>
+    <div id="warning-message" style="color: #ff4444;"></div>
+
+    <div style="position: fixed; bottom: 10px; right: 10px; background: blue; color: white; padding: 5px; z-index: 9999;" id="debug-indicator">
+        🔵 Loading...
+    </div>
+
+    <script src="/app.js"></script>
+</body>
+</html>
